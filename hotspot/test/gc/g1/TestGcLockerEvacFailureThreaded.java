@@ -7,15 +7,15 @@ import java.util.List;
 import java.util.Random;
 import java.util.zip.GZIPOutputStream;
 
-import com.oracle.java.testlibrary.ProcessTools;
-import com.oracle.java.testlibrary.OutputAnalyzer;
+import jdk.test.lib.process.ProcessTools;
+import jdk.test.lib.process.OutputAnalyzer;
 
 /*
  * @test TestGcLockerEvacFailureThreaded.java
  * @bug 8048556 8137099
  * @summary Ensure that GCLocker does not cause early program termination.
  * @key gc
- * @library /testlibrary
+ * @library /test/lib
  */
 public class TestGcLockerEvacFailureThreaded {
   public static void main(String[] args) throws Exception {
