@@ -24,7 +24,7 @@ import java.util.HashSet;
 import java.util.Map;
 
 public class AmazonCACertConstants {
-    public static final int AMAZON_CA_CERT_COUNT = 45;
+    public static final int AMAZON_CA_CERT_COUNT = 42;
     public static final Map<String, String> AMAZON_CA_FINGERPRINT_MAP = new HashMap<String, String>() {
         {
             put("accvraiz1",
@@ -37,8 +37,6 @@ public class AmazonCACertConstants {
                     "FB:8F:EC:75:91:69:B9:10:6B:1E:51:16:44:C6:18:C5:13:04:37:3F:6C:06:43:08:8D:8B:EF:FD:1B:99:75:99");
             put("atostrustedroot2011",
                     "F3:56:BE:A2:44:B7:A9:1E:B3:5D:53:CA:9A:D7:86:4A:CE:01:8E:2D:35:D5:F8:F9:6D:DF:68:A6:F4:1A:A4:74");
-            put("autoridaddecertificacionfirmaprofesionalcifa62634068",
-                    "04:04:80:28:BF:1F:28:64:D4:8F:9A:D4:D8:32:94:36:6A:82:88:56:55:3F:3B:14:30:3F:90:14:7F:5D:40:EF");
             put("cadisigrootr2",
                     "E2:3D:4A:03:6D:7B:70:E9:F5:95:B1:42:20:79:D2:B9:1E:DF:BB:1F:B6:51:A0:63:3E:AA:8A:9D:C5:F8:07:03");
             put("certignarootca",
@@ -65,8 +63,6 @@ public class AmazonCACertConstants {
                     "CB:B9:C4:4D:84:B8:04:3E:10:50:EA:31:A6:9F:51:49:55:D7:BF:D2:E2:C6:B4:93:01:01:9A:D6:1D:9F:50:58");
             put("globalsignrootr46",
                     "4F:A3:12:6D:8D:3A:11:D1:C4:85:5A:4F:80:7C:BA:D6:CF:91:9D:3A:5A:88:B0:3B:EA:2C:63:72:D9:3C:40:C9");
-            put("globaltrust2020",
-                    "9A:29:6A:51:82:D1:D4:51:A2:E3:7F:43:9B:74:DA:AF:A2:67:52:33:29:F9:0F:9A:0D:20:07:C3:34:E2:3C:9A");
             put("gtsrootr1",
                     "D9:47:43:2A:BD:E7:B7:FA:90:FC:2E:6B:59:10:1B:12:80:E0:E1:C7:E4:E4:0F:A3:C6:88:7F:FF:57:A7:F4:CF");
             put("gtsrootr2",
@@ -95,8 +91,6 @@ public class AmazonCACertConstants {
                     "85:60:F9:1C:36:24:DA:BA:95:70:B5:FE:A0:DB:E3:6F:F1:1A:83:23:BE:94:86:85:4F:B3:F3:4A:55:71:19:8D");
             put("secureglobalca",
                     "42:00:F5:04:3A:C8:59:0E:BB:52:7D:20:9E:D1:50:30:29:FB:CB:D4:1C:A1:B5:06:EC:27:F1:5A:DE:7D:AC:69");
-            put("securesignrootca11",
-                    "BF:0F:EE:FB:9E:3A:58:1A:D5:F9:E9:DB:75:89:98:57:43:D2:61:08:5C:4D:31:4F:6F:5D:72:59:AA:42:16:12");
             put("ssl.comevrootcertificationauthorityecc",
                     "22:A2:C1:F7:BD:ED:70:4C:C1:E7:01:B5:F4:08:C3:10:88:0F:E9:56:B5:DE:2A:4A:44:F9:9C:87:3A:25:A7:C8");
             put("szafirrootca2",
