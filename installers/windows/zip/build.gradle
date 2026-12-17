@@ -83,7 +83,7 @@ task importAmazonCacerts(type: Exec) {
     workingDir "$imagesDir/j2sdk-image"
     // Default password for JSSE key store
     def keystore_password = "changeit"
-    commandLine 'keytool', '-importkeystore', '-noprompt',
+    commandLine "${System.getProperty('java.home')}/bin/keytool", '-importkeystore', '-noprompt',
             '-srckeystore', "$buildRoot/amazon-cacerts",
             '-srcstorepass', keystore_password,
             '-destkeystore', "$packagingDir/jdk/jre/lib/security/cacerts",
