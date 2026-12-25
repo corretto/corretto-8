@@ -1,0 +1,66 @@
+# Label-gated stale automation for Corretto issue triage.
+#
+# This is NOT age-based cleanup. The ONLY issues and PRs it ever touches are
+# those a maintainer has explicitly labelled `needs-info` (waiting on the
+# reporter) or given a resolution label (duplicate / invalid / wontfix /
+# fixed). Everything else -- backlog, owned, or untriaged (no label) -- is
+# never processed. Age alone never closes anything.
+#
+# Lifecycle for a gated issue/PR: 14 days of no activity -> add `stale` + a
+# warning comment; another 14 days of silence -> close ("not planned" for
+# issues). Any activity clears `stale` and strips `needs-info`, returning it to
+# standup triage.
+#
+# The action is pinned to a commit SHA and the job is guarded to the real
+# corretto org, so this is a no-op on personal forks.
+name: "Stale Issue/PR Triage (label-gated)"
+
+on:
+  schedule:
+    # Daily at 01:30 UTC, off-peak relative to the build workflows.
+    - cron: '30 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  stale:
+    name: "Close needs-info / resolved issues and PRs after grace period"
+    runs-on: ubuntu-latest
+    if: github.repository_owner == 'corretto'
+    steps:
+      - uses: actions/stale@5bef64f19d7facfb25b37b414482c7164d639639 # v9.1.0
+        with:
+          any-of-labels: 'needs-info,duplicate,invalid,wontfix,fixed'
+          days-before-issue-stale: 14
+          days-before-issue-close: 14
+          days-before-pr-stale: 14
+          days-before-pr-close: 14
+          stale-issue-label: 'stale'
+          stale-pr-label: 'stale'
+          exempt-issue-labels: 'keep,backlog,announcement'
+          exempt-pr-labels: 'keep,backlog'
+          close-issue-reason: 'not_planned'
+          remove-stale-when-updated: true
+          labels-to-remove-when-unstale: 'needs-info'
+          stale-issue-message: >
+            This issue has been marked **stale** because it is labelled
+            `needs-info` or carries a resolution label and has had no activity
+            for 14 days. If it is still relevant, please provide the requested
+            information or add a comment. Otherwise it will be closed in 14 days.
+          close-issue-message: >
+            This issue was closed because it stayed stale for 14 days with no
+            further activity. If this is not resolved, comment and it will be
+            reopened and returned to triage.
+          stale-pr-message: >
+            This pull request has been marked **stale** because it is labelled
+            `needs-info` or carries a resolution label and has had no activity
+            for 14 days. If it is still relevant, please push an update or add a
+            comment. Otherwise it will be closed in 14 days.
+          close-pr-message: >
+            This pull request was closed because it stayed stale for 14 days
+            with no further activity. Reopen it if you intend to continue.
+          ascending: true
+          operations-per-run: 30
